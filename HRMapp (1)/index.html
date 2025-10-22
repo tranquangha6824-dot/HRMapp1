@@ -1,0 +1,56 @@
+<!-- HTML, giao diện chính-->
+ <!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>HRM App</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Taro HRM Company</h1>
+    <nav aria-label="Chức năng">
+      <ul>
+        <li><a href="#" data-page="employee">Nhân viên</a></li>
+        <li><a href="#" data-page="department">Phòng ban</a></li>
+        <li><a href="#" data-page="salary">Lương</a></li>
+        <li><a href="#" data-page="attendance">Điểm danh</a></li>
+        <li><a href="#" data-page="leave">Nghỉ phép</a></li>
+        <li><a href="#" data-page="performance">Hiệu suất</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main id="content">
+    <!-- Nội dung động sẽ được tải ở đây -->
+    <section id="dashboard">
+      <h2>Chào mừng đến với Hệ thống Quản lý Nhân sự</h2>
+      <p>Hãy chọn một chức năng trong menu để bắt đầu.</p>
+    </section>
+
+    <!-- Container ứng dụng (app.js sẽ gắn module vào phần này) -->
+    <div id="app" aria-live="polite"></div>
+  </main>
+
+  <footer>
+    <p>App by Tran Quang Ha Company</p>
+  </footer>
+
+  <script type="module" src="app.js"></script>
+  <script>
+    // Quick runtime test added by helper: confirms inline JS runs and checks app.js HTTP status
+    try {
+      console.log('INLINE TEST: inline script running');
+      const appEl = document.getElementById('app');
+      if (appEl) appEl.dataset.inlineTest = 'inline-script-ran';
+      // try fetching app.js to see HTTP status
+      fetch('app.js', { method: 'GET', cache: 'no-store' })
+        .then(res => console.log('INLINE TEST: fetch app.js status', res.status, res.statusText))
+        .catch(err => console.error('INLINE TEST: fetch app.js error', err));
+    } catch (e) {
+      console.error('INLINE TEST error', e);
+    }
+  </script>
+</body>
+</html>
